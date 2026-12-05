@@ -48,7 +48,7 @@ Please refer to the user guide for supported formats and example datasets.
 
 The online application can be accessed without installing R locally.
 
-For local use, iWGCNA was developed using **R version 4.5.1**.
+For local use, iWGCNA was developed using **R version 4.5.2**.
 The package versions used in the development environment are listed below.
 
 | Package | Version |
