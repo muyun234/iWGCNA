@@ -551,10 +551,10 @@ observe({
   top_connect <- df$Gene[df$Connectivity > con_mm_cutoff()]
   
   n_top <- ceiling(nrow(df) * as.numeric(input$hub_ppi_degree_percent) / 100)
+  
   top_ppi <- df %>%
     dplyr::filter(degree > 0) %>%
-    dplyr::arrange(dplyr::desc(degree), Gene) %>%
-    dplyr::slice_head(n = n_top) %>%
+    dplyr::slice_max(order_by = degree, n = n_top, with_ties = TRUE) %>%
     dplyr::pull(Gene)
   
   top_both <- base::intersect(top_connect, top_ppi)
